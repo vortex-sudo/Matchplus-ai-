@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* MatchPulse AI design tokens. Midnight navy surfaces sampled from the supplied reference UI;
+     brand green matches the supplied logo. Change colours HERE only (src/lib/theme.ts mirrors them for charts,
+     and a test keeps the two in sync). */
+  --color-bg: #07111f;
+  --color-surface: #0b1728;
+  --color-surface-2: #101f33;
+  --color-line: #223249;
+  --color-ink: #ffffff;
+  --color-muted: #94a3b8;
+  --color-brand: #24e58b;
+  --color-brand-dim: #1bc474;
+  --color-cyan: #00b8e8;
+  --color-warn: #f59e0b;
+  /* Text/outline red: passes 4.5:1 on every surface. */
+  --color-bad: #f87171;
+  /* Solid red fills that carry white text (4.8:1). */
+  --color-bad-solid: #dc2626;
+  /* Borders of form controls and buttons: 3:1+ against the surfaces (WCAG 1.4.11). */
+  --color-control: #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+select,
+input[type='date'] {
+  color-scheme: dark;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--color-brand);
+  height: 1.125rem;
+  width: 1.125rem;
+}
+
+/* ---------- Landing page motion ----------
+   Sequence: logo -> headline words -> supporting text + CTAs -> product preview -> chart elements,
+   plus a slow background drift. Everything is a one-shot "both"-fill animation, so elements rest in their final
+   state; the prefers-reduced-motion rule above collapses every duration, which simply shows the final state. */
+@keyframes mp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes mp-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes mp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes mp-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mp-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes mp-drift-a {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.12);
+  }
+}
+@keyframes mp-drift-b {
+  from {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-5%, -3%, 0) scale(0.95);
+  }
+}
+@keyframes mp-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.mp-in {
+  animation: mp-fade-up 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.mp-logo-in {
+  animation: mp-logo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mp-rise {
+  animation: mp-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.mp-grow-x {
+  transform-origin: left center;
+  animation: mp-grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.mp-grow-y {
+  transform-origin: bottom center;
+  animation: mp-grow-y 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.mp-orb-a {
+  animation: mp-drift-a 22s ease-in-out infinite alternate;
+}
+.mp-orb-b {
+  animation: mp-drift-b 28s ease-in-out infinite alternate;
+}
+.mp-live-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-brand);
+  animation: mp-pulse-ring 2.4s ease-out infinite;
+}
+
+/* Subtle pitch-line grid behind the hero, faded at the edges. */
+.mp-grid {
+  background-image: linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* ---------- App motion (all of it collapses under prefers-reduced-motion, see the rule at the top) ---------- */
+@keyframes mp-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mp-pop {
+  0% { transform: scale(0.88); opacity: 0.4; }
+  60% { transform: scale(1.06); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes mp-row-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.mp-page { animation: mp-page-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.mp-pop { animation: mp-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* Staggered entrance for the first rows of a list; later rows simply appear. */
+.mp-stagger > * { animation: mp-row-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.mp-stagger > :nth-child(1) { animation-delay: 0ms; }
+.mp-stagger > :nth-child(2) { animation-delay: 40ms; }
+.mp-stagger > :nth-child(3) { animation-delay: 80ms; }
+.mp-stagger > :nth-child(4) { animation-delay: 120ms; }
+.mp-stagger > :nth-child(5) { animation-delay: 160ms; }
+.mp-stagger > :nth-child(6) { animation-delay: 200ms; }
+.mp-stagger > :nth-child(7) { animation-delay: 240ms; }
+.mp-stagger > :nth-child(8) { animation-delay: 280ms; }
+.mp-stagger > :nth-child(n + 9) { animation-delay: 320ms; }
+/* Touch/press feedback and a gentle lift on interactive surfaces. */
+button:not(:disabled):active, a.mp-press:active { transform: translateY(1px) scale(0.985); }
+button, a.mp-press { transition: color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.12s; }
+.mp-lift { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.mp-lift:hover { transform: translateY(-3px); border-color: var(--color-brand); box-shadow: 0 12px 30px -16px rgba(36, 229, 139, 0.45); }
+article { transition: background-color 0.15s; }
+article:hover { background-color: rgba(148, 163, 184, 0.06); }
+
+/* Match analysis: anchored sections land below the sticky jump bar. */
+.mp-anchor { scroll-margin-top: 4.5rem; }

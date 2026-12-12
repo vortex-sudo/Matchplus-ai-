@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-10-20",
+  "packages": [
+    {
+      "name": "@tailwindcss/vite",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "4.3.3",
+      "license": "MIT",
+      "homepage": "https://tailwindcss.com"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "6.9.1",
+      "license": "MIT",
+      "homepage": "https://github.com/testing-library/jest-dom#readme"
+    },
+    {
+      "name": "@testing-library/react",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "16.3.3",
+      "license": "MIT",
+      "homepage": "https://github.com/testing-library/react-testing-library#readme"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "14.6.8",
+      "license": "MIT",
+      "homepage": "https://github.com/testing-library/user-event#readme"
+    },
+    {
+      "name": "@types/node",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "22.20.5",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+    },
+    {
+      "name": "@types/react",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "18.3.31",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
+    },
+    {
+      "name": "@types/react-dom",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "18.3.7",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "4.7.0",
+      "license": "MIT",
+      "homepage": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme"
+    },
+    {
+      "name": "axe-core",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "4.10.0",
+      "license": "MPL-2.0",
+      "homepage": "https://www.deque.com/axe/"
+    },
+    {
+      "name": "jsdom",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "25.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/jsdom/jsdom"
+    },
+    {
+      "name": "tailwindcss",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "4.3.3",
+      "license": "MIT",
+      "homepage": "https://tailwindcss.com"
+    },
+    {
+      "name": "typescript",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "5.6.3",
+      "license": "Apache-2.0",
+      "homepage": "https://www.typescriptlang.org/"
+    },
+    {
+      "name": "vite",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "5.4.21",
+      "license": "MIT",
+      "homepage": "https://vite.dev"
+    },
+    {
+      "name": "vitest",
+      "scope": "Build and test tooling only (not shipped to visitors)",
+      "version": "2.1.9",
+      "license": "MIT",
+      "homepage": "https://github.com/vitest-dev/vitest#readme"
+    },
+    {
+      "name": "lucide-react",
+      "scope": "Included in the website",
+      "version": "0.453.0",
+      "license": "ISC",
+      "homepage": "https://lucide.dev"
+    },
+    {
+      "name": "react",
+      "scope": "Included in the website",
+      "version": "18.3.1",
+      "license": "MIT",
+      "homepage": "https://reactjs.org/"
+    },
+    {
+      "name": "react-dom",
+      "scope": "Included in the website",
+      "version": "18.3.1",
+      "license": "MIT",
+      "homepage": "https://reactjs.org/"
+    },
+    {
+      "name": "react-router-dom",
+      "scope": "Included in the website",
+      "version": "6.30.6",
+      "license": "MIT",
+      "homepage": "https://github.com/remix-run/react-router"
+    },
+    {
+      "name": "recharts",
+      "scope": "Included in the website",
+      "version": "2.15.4",
+      "license": "MIT",
+      "homepage": "https://github.com/recharts/recharts"
+    },
+    {
+      "name": "zod",
+      "scope": "Included in the website",
+      "version": "3.25.76",
+      "license": "MIT",
+      "homepage": "https://zod.dev"
+    }
+  ]
+}
